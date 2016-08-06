@@ -1,2 +1,1 @@
-***
-Information Retrieval and Data Science (IRDS) at USC.
+Information Retrieval and Data Science ([IRDS](http://irds.usc.edu)) at USC. 
