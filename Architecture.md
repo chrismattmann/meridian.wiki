@@ -67,7 +67,7 @@ python extract.py /tmp/dump/test.html | python -mjson.tool
 
 ***
 
-##Insight Visualiser
+##Insight Visualizer
 
 This is a angular-js SPA which facilitates building an 'ontology-of-interest' using the [concept editor interface](Guide).
 
