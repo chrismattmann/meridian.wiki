@@ -19,13 +19,13 @@ Tool | Type
 Python regex | entities
 [Grobid Quantities](https://github.com/kermitt2/grobid-quantities) | measurements
 
+Setup extraction libraries as described [here](https://github.com/nithinkrishna/polar-deep-insights/wiki/Setting-up-Extraction-libraries). Ensure that they are running on the mentioned ports.
 
 ###Python API
 
 ```bash
 cd ./insight-generator
 ```
-
 The given a file path as argument the `main.py` script recurses down the directory tree and extracts the above mentioned meta information from each file and saves the extracted contents onto an elastic search index.
 
 This extraction library works with files on [S3](https://github.com/skoobe/riofs)/[HDFS](https://wiki.apache.org/hadoop/MountableHDFS). It requires the files to be mounted onto the local file system.
