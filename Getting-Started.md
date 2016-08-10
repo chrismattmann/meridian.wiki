@@ -17,24 +17,26 @@ Once we've defined this ontology we [persist](https://github.com/nithinkrishna/p
 ##3) Start analysis
 Once the elastic search indices have been populated we can perform the following kinds of analysis with the insight visualizer.
 
+***
 ###Time variance
 In all the documents talking about 'wild fire', what is the variation of occurrence of time?
 <img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrMmNwNjNFem8zX2s" width="450">
 <img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrYlRwcFF3NldFTVE" width="450">
-
+***
 ###Geographic Distribution
 In all the documents talking about 'wild fire', what is the geographic distribution by document count?
 <img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrLU9lMHk0enA2Zk0" width="450"> 
 <img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrdy1ERnpMa3BwaWM" width="450">
-
+***
 ###Concept Correlation(Co-occurrence)
 In all the documents talking about 'glacier retreat', what are some of the other frequent occurring concepts?
 <img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXreDROUFk3dzk2dms" width="450">
-
+***
 ###Measurement Distribution
 In all the documents talking about 'glacier retreat', what are the measurements extracted and their ranges?
 <img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrODJVZ0ppTUVMSU0" width="450">
-
+***
 ###Geo Diversity
 In all the documents talking about 'glacier retreat', what are some of the prominent places?
-<img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXreDROUFk3dzk2dms" width="450">
+<img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrNW1UMV9zSU92LVk" width="450">
+***
