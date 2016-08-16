@@ -62,7 +62,7 @@ Users can use the `extract.py` script as a stand alone meta information extracto
 python extract.py [ FILE-PATH ]
 
 # Example
-python extract.py /tmp/dump/test.html | python -mjson.tool
+python extract.py /tmp/dump/test.html | json_pp
 ```
 
 ***
