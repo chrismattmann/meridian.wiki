@@ -32,10 +32,10 @@ This extraction library works with files on [S3](https://github.com/skoobe/riofs
 
 ```bash
 # Syntax
-python main.py [ ROOT-PATH ] [ ELASTIC-SEARCH-INDEX ]
+python main.py [ ROOT-PATH ] [ ELASTIC-SEARCH-INDEX ] [ INDEX-NAME ] [ DOC-TYPE ]
 
 # Example
-python main.py "/tmp/dump" "http://104.236.190.155:9200"
+python main.py "/tmp/dump" "http://104.236.190.155:9200" polar-deep-insights docs
 ```
 
 Users can build custom implementations to handle the extracted meta information.
