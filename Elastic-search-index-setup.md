@@ -7,78 +7,110 @@ curl -X POST "http://ES-INDEX-URL/INDEX-NAME"
 ###Genrating Mapping
 
 ```bash
-curl -X POST -d '
-{
-  "docs": {
-    "properties": {
-      "dates": {
-        "type": "nested",
+curl -X POST -d '{
+      "docs": {
         "properties": {
-          "count": {
-            "type": "long"
-          },
-          "name": {
-            "type": "long"
-          }
-        }
-      },
-      "entities": {
-        "type": "nested",
-        "properties": {
-          "count": {
-            "type": "long"
-          },
-          "name": {
-            "type": "string",
-            "fields": {
-              "raw": {
-                "type": "string",
-                "index": "not_analyzed",
-                "null_value": "NULL"
-              }
-            }
-          }
-        }
-      },
-      "geo": {
-        "type": "nested",
-        "properties": {
-          "admin1Code": {
-            "type": "string",
-            "fields": {
-              "raw": {
-                "type": "string",
-                "index": "not_analyzed",
-                "null_value": "NULL"
+          "dates": {
+            "type": "nested",
+            "properties": {
+              "count": {
+                "type": "long"
+              },
+              "name": {
+                "type": "long"
               }
             }
           },
-          "admin2Code": {
-            "type": "string",
-            "fields": {
-              "raw": {
+          "entities": {
+            "type": "nested",
+            "properties": {
+              "count": {
+                "type": "long"
+              },
+              "name": {
                 "type": "string",
-                "index": "not_analyzed",
-                "null_value": "NULL"
+                "fields": {
+                  "raw": {
+                    "type": "string",
+                    "index": "not_analyzed",
+                    "null_value": "NULL"
+                  }
+                }
               }
             }
           },
-          "countryCode": {
-            "type": "string",
-            "fields": {
-              "raw": {
+          "locations": {
+            "type": "nested",
+            "properties": {
+              "admin1Code": {
                 "type": "string",
-                "index": "not_analyzed",
-                "null_value": "NULL"
+                "fields": {
+                  "raw": {
+                    "type": "string",
+                    "index": "not_analyzed",
+                    "null_value": "NULL"
+                  }
+                }
+              },
+              "admin2Code": {
+                "type": "string",
+                "fields": {
+                  "raw": {
+                    "type": "string",
+                    "index": "not_analyzed",
+                    "null_value": "NULL"
+                  }
+                }
+              },
+              "countryCode": {
+                "type": "string",
+                "fields": {
+                  "raw": {
+                    "type": "string",
+                    "index": "not_analyzed",
+                    "null_value": "NULL"
+                  }
+                }
+              },
+              "location": {
+                "type": "geo_point",
+                "lat_lon": true,
+                "geohash": true
+              },
+              "name": {
+                "type": "string",
+                "fields": {
+                  "raw": {
+                    "type": "string",
+                    "index": "not_analyzed",
+                    "null_value": "NULL"
+                  }
+                }
+              },
+              "rawText": {
+                "type": "string",
+                "fields": {
+                  "raw": {
+                    "type": "string",
+                    "index": "not_analyzed",
+                    "null_value": "NULL"
+                  }
+                }
+              },
+              "count": {
+                "type": "long"
               }
             }
           },
-          "location": {
+          "id": {
+            "type": "string"
+          },
+          "geo": {
             "type": "geo_point",
             "lat_lon": true,
             "geohash": true
           },
-          "name": {
+          "mime-type": {
             "type": "string",
             "fields": {
               "raw": {
@@ -87,54 +119,13 @@ curl -X POST -d '
                 "null_value": "NULL"
               }
             }
-          }
-        }
-      },
-      "id": {
-        "type": "string"
-      },
-      "locations": {
-        "type": "geo_point",
-        "lat_lon": true,
-        "geohash": true
-      },
-      "mime-type": {
-        "type": "string",
-        "fields": {
-          "raw": {
-            "type": "string",
-            "index": "not_analyzed",
-            "null_value": "NULL"
-          }
-        }
-      },
-      "places": {
-        "type": "nested",
-        "properties": {
-          "count": {
-            "type": "long"
           },
-          "name": {
-            "type": "string",
-            "fields": {
-              "raw": {
-                "type": "string",
-                "index": "not_analyzed",
-                "null_value": "NULL"
-              }
-            }
-          }
-        }
-      },
-      "quantities": {
-        "type": "nested",
-        "properties": {
-          "normalizedQuantity": {
-            "type": "long"
-          },
-          "normalizedUnit": {
+          "places": {
             "type": "nested",
             "properties": {
+              "count": {
+                "type": "long"
+              },
               "name": {
                 "type": "string",
                 "fields": {
@@ -144,55 +135,15 @@ curl -X POST -d '
                     "null_value": "NULL"
                   }
                 }
-              },
-              "normalizedQuantity": {
-                "type": "long"
-              },
-              "parsedValue": {
-                "type": "long"
-              },
-              "system": {
-                "type": "string",
-                "index": "no",
-                "fields": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "raw": {
-                    "type": "string",
-                    "index": "not_analyzed",
-                    "null_value": "NULL"
-                  }
-                }
-              },
-              "type": {
-                "type": "string",
-                "index": "no",
-                "fields": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "raw": {
-                    "type": "string",
-                    "index": "not_analyzed",
-                    "null_value": "NULL"
-                  }
-                }
               }
             }
           },
-          "offsetEnd": {
-            "type": "long"
-          },
-          "offsetStart": {
-            "type": "long"
-          },
-          "parsedValue": {
-            "type": "long"
-          },
-          "rawUnit": {
+          "people": {
             "type": "nested",
             "properties": {
+              "count": {
+                "type": "long"
+              },
               "name": {
                 "type": "string",
                 "fields": {
@@ -202,40 +153,18 @@ curl -X POST -d '
                     "null_value": "NULL"
                   }
                 }
-              },
-              "normalizedQuantity": {
+              }
+            }
+          },
+          "organizations": {
+            "type": "nested",
+            "properties": {
+              "count": {
                 "type": "long"
               },
-              "offsetEnd": {
-                "type": "long"
-              },
-              "offsetStart": {
-                "type": "long"
-              },
-              "parsedValue": {
-                "type": "long"
-              },
-              "system": {
+              "name": {
                 "type": "string",
-                "index": "no",
                 "fields": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "raw": {
-                    "type": "string",
-                    "index": "not_analyzed",
-                    "null_value": "NULL"
-                  }
-                }
-              },
-              "type": {
-                "type": "string",
-                "index": "no",
-                "fields": {
-                  "name": {
-                    "type": "string"
-                  },
                   "raw": {
                     "type": "string",
                     "index": "not_analyzed",
@@ -245,15 +174,79 @@ curl -X POST -d '
               }
             }
           },
-          "rawValue": {
-            "type": "string"
+          "money": {
+            "type": "nested",
+            "properties": {
+              "count": {
+                "type": "long"
+              },
+              "name": {
+                "type": "string",
+                "fields": {
+                  "raw": {
+                    "type": "string",
+                    "index": "not_analyzed",
+                    "null_value": "NULL"
+                  }
+                }
+              }
+            }
           },
-          "type": {
-            "type": "string"
+          "percentages": {
+            "type": "nested",
+            "properties": {
+              "count": {
+                "type": "long"
+              },
+              "name": {
+                "type": "string",
+                "fields": {
+                  "raw": {
+                    "type": "string",
+                    "index": "not_analyzed",
+                    "null_value": "NULL"
+                  }
+                }
+              }
+            }
+          },
+          "time": {
+            "type": "nested",
+            "properties": {
+              "count": {
+                "type": "long"
+              },
+              "name": {
+                "type": "string",
+                "fields": {
+                  "raw": {
+                    "type": "string",
+                    "index": "not_analyzed",
+                    "null_value": "NULL"
+                  }
+                }
+              }
+            }
+          },
+          "measurements": {
+            "type": "nested",
+            "properties": {
+              "value": {
+                "type": "long"
+              },
+              "unit": {
+                "type": "string",
+                "fields": {
+                  "raw": {
+                    "type": "string",
+                    "index": "not_analyzed",
+                    "null_value": "NULL"
+                  }
+                }
+              }
+            }
           }
         }
       }
-    }
-  }
 }' "http://ES-INDEX-URL/INDEX-NAME/docs/_mapping"
 ```
