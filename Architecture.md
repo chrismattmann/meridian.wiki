@@ -26,16 +26,16 @@ Setup extraction libraries as described [here](https://github.com/nithinkrishna/
 ```bash
 cd ./insight-generator
 ```
-The given a file path as argument the `main.py` script recurses down the directory tree and extracts the above mentioned meta information from each file and saves the extracted contents onto an elastic search index.
+The given a file path as argument the `main.py` script recurses down the directory tree and extracts the above mentioned meta information from each file and saves the extracted contents onto a local file.
 
 This extraction library works with files on [S3](https://github.com/skoobe/riofs)/[HDFS](https://wiki.apache.org/hadoop/MountableHDFS). It requires the files to be mounted onto the local file system.
 
 ```bash
 # Syntax
-python main.py [ ROOT-PATH ] [ ELASTIC-SEARCH-INDEX ] [ INDEX-NAME ] [ DOC-TYPE ]
+python main.py [ ROOT-PATH ] [ OUTPUT-PATH ]
 
 # Example
-python main.py "/tmp/dump" "http://104.236.190.155:9200" polar-deep-insights docs
+python main.py "/tmp/dump" entities.txt
 ```
 
 Users can build custom implementations to handle the extracted meta information.
