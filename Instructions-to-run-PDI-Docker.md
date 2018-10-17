@@ -42,12 +42,13 @@
    5. `data/sparkler/parsed` : Sparkler data (in `data/sparkler/raw/sparkler_rawdata.json`) is parsed using parse.py and saved in `sparkler_data.json`
 
 3. Build Insight Generator
-   1. Build from local
+   1. `git clone https://github.com/USCDataScience/polar-deep-insights.git && cd polar-deep-insights/Docker/insight-generator`
+   2. Build from local
       
       `docker build -t uscdatascience/pdi-generator -f InsightGenDockerfile .`
       
       OR pull from docker hub
        
       `docker pull uscdatascience/pdi-generator`
-   2. `PDI_JSON_PATH=/data/polar docker-compose up -d`
+   3. `PDI_JSON_PATH=/data/polar docker-compose up -d`
    
