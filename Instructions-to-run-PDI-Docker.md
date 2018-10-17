@@ -26,6 +26,10 @@
       1. `chmod +x pre_installation.sh`
       2. `./pre_installation.sh`
       This step will install the necessary sh files from the web and uses the wget command.
+      If you encounter an error : wget not found:-
+          1. Install wget (eg: for MacOS : `brew install wget`) OR
+          2. Open pre_installation.sh and replace `wget` with `curl -0 filename` where filename is the name of the file on each command OR
+          3. Refer to point 1.ii.b
    2. For Windows OS:
       1. If you have wget for windows as mentioned [here](https://superuser.com/questions/25538/how-to-download-files-from-command-line-in-windows-like-wget-or-curl), replace wget in the `pre_installation.sh` file with wget for windows.
       2. A more hassle-free solution is to manually download the files from their source web pages as mentioned [here](https://github.com/USCDataScience/polar-deep-insights/blob/master/Docker/insight-generator/entrypoint.sh).
