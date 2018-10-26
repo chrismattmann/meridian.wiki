@@ -51,4 +51,34 @@
        
       `docker pull uscdatascience/pdi-generator`
    3. `PDI_JSON_PATH=/data/polar docker-compose up -d`
+4. This container exposes the following ports:
    
+   8765 - Geo Topic Parser
+
+   9998 - Apache Tika Server
+
+   8060 - Grobid Quantities REST API
+
+# Insight Visualizer Installation
+1. `git clone https://github.com/USCDataScience/polar-deep-insights.git && cd polar-deep-insights/Docker/insight-visualizer`
+2. `docker build -t uscdatascience/polar-deep-insights -f PolarDeepInsightsDockerfile .` OR `docker pull uscdatascience/polar-deep-insights`
+3. `PDI_JSON_PATH=data/polar docker-compose up -d`
+4. Access application at [http://localhost/pdi/](http://localhost/pdi/)
+5. Access elasticsearch at [http://localhost/elasticsearch/](http://localhost/elasticsearch/)
+6. This container exposes the following ports:
+   
+   80 - Apache2/HTTPD server
+
+   9000 - Grunt server servig up the PDI application
+
+   9200 - Elasticsearch 2.4.6 server
+
+   35729 - Auto refresh port for AngularJS apps
+
+PS: You need to add CORS extension to the browser and to enable it in order to download concept ontology and additional precomputed information from http://polar.usc.edu/elasticsearch/ and elsewhere.
+
+# Monitoring the Container
+   `docker logs -f container_id` - use your docker container's id
+
+# Logging onto the Container with a Bash Shell
+   `docker exec -it container_id bash` - use your docker container's id
