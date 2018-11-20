@@ -1,3 +1,5 @@
+This is the Dockerized version of the insights portion of the Polar Deep Insights system.  Two parts of the project, the insight-generator, a python library used to extract information, and the insight-visualizer, a javascript application used for data visualization, can be installed and run in Docker containers using PDI Docker.
+
 # Pre-requisites
 1. Log into docker on you machine
 2. `git clone https://github.com/USCDataScience/polar-deep-insights.git`
