@@ -1,4 +1,5 @@
-Polar deep insights contains 2 major components
+The insights portion of the Polar Deep Insights project contains 2 major components:
+## 
 * Insight Generator
 * Insight Visualizer
 
@@ -6,7 +7,7 @@ Polar deep insights contains 2 major components
 ![](http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrejVPV3BFYTJVYWc)
 ***
 
-##Insight Generator
+## Insight Generator
 
 The insight generator is a python library which provides an interface to extract entities, locations, file metadata and measurements from documents. 
 
@@ -21,7 +22,7 @@ Python regex | entities
 
 Setup extraction libraries as described [here](https://github.com/nithinkrishna/polar-deep-insights/wiki/Setting-up-Extraction-libraries). Ensure that they are running on the mentioned ports.
 
-###Python API
+### Python API
 
 ```bash
 cd ./insight-generator
@@ -67,7 +68,7 @@ python extract.py /tmp/dump/test.html | json_pp
 
 ***
 
-##Insight Visualizer
+## Insight Visualizer
 
 This is a angular-js SPA which facilitates building an 'ontology-of-interest' using the [concept editor interface](Guide).
 
