@@ -21,3 +21,4 @@ Extractions and crawled web data will drive an interactive, D-3 based web interf
 
 Our preliminary work in this area has shown that the unstructured textual data, when combined with structured scientific information can inform answers to grand challenge problems such as identifying ice sheet breakage/melt over decadal time spans; bird migration around Greenland, oil spills and natural disasters, sea ice decline and its relation to natural disasters, and other critical questions for the Polar community derived from the President’s National Strategy for the Arctic Region. The strategy identifies the Polar regions as critical natural/commercial resources including oil, iron and other ore, national security interests (maritime/air/sea and land), and as highly impacted area by climate change especially reduction of sea ice, caused by warming.
 
+Please see the outline to the right of this page for an outline to the contents of this wiki.
