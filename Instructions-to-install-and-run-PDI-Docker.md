@@ -1,26 +1,29 @@
-This is the Dockerized version of the insights portion of the Polar Deep Insights system.  Two parts of the project, the insight-generator, a python library used to extract information, and the insight-visualizer, a javascript application used for data visualization, can be installed and run in Docker containers using PDI Docker.
+This is the Dockerized version of the insights portion of the Polar Deep Insights system.  Two parts of the project, the insight-generator, a python library used to extract information, and the insight-visualizer, a javascript application used for data visualization, can be installed and run in Docker containers using the instructions below.
 
-# Pre-requisites
-1. Log into docker on you machine
-2. `git clone https://github.com/USCDataScience/polar-deep-insights.git`
-3. `cd  polar-deep-insights/Docker`
-4. Install [npm](https://www.npmjs.com/get-npm) if you do not have it, else skip this step.
-5. `npm install -g elasticsearch-tools` Install elastic search tools 
-6. `chmod +x setup.sh`
-7. `./setup.sh` creates a data folder and populates with other required empty folders
-8. Put your files(pdfs) in the `data/files` folder
-9. Export elastic index mappings.
-    1. If using polar.usc.edu's elastic search data
+# Prerequisites
+1. Install [docker](https://www.docker.com/products/docker-engine) - if it isn't already installed
+2. If you normally log into a docker registry on your machine, do so now
+3. At a terminal window type `git clone https://github.com/USCDataScience/polar-deep-insights.git`
+4. Then type `cd  polar-deep-insights/Docker`
+5. Install [npm](https://www.npmjs.com/get-npm) if it isn't installed already, else skip this step.
+6. Install elastic search tools.  Depending on your permissions you may have to type
+    1. `npm install -g elasticsearch-tools` or 
+    2. `sudo npm install -g elasticsearch-tools` and entering your password at the prompt
+7. Make the sript setup.sh executable by typing `chmod +x setup.sh`
+    1. It should be noted that `./setup.sh` creates a data folder and populates it with a variety of other required files and empty folders
+    2. If you are planning on analyzing your own files, please put them in the in the `data/files` folder.  Any format is acceptable, though the parsers may not extract all possible data if the format is very unusual.
+8. Export elastic index mappings.
+    1. If using polar.usc.edu's elastic search data, type
 
        `es-export-mappings --url http://polar.usc.edu/elasticsearch --file data/polar/polar-data-mappings.json`
-    2. If using your own database - Replace the `http://polar.usc.edu/elasticsearch` in the above command with your remote elastic search url or you localhost elastic index's url and run the above command.
-10. Export elastic index data.
-    1. If using polar.usc.edu's elastic search data
+    2. If using your own database - Replace the `http://polar.usc.edu/elasticsearch` in the above command with your remote elastic search url or your localhost elastic index's url and run the above command.
+9. Export elastic index data.
+    1. If using polar.usc.edu's elastic search data type
 
        `es-export-bulk --url http://polar.usc.edu/elasticsearch --file data/polar/polar-data.json`
-    2. If using your own database - Replace the `http://polar.usc.edu/elasticsearch` in the above command with your remote elastic search url or you localhost elastic index's url and run the above command.
+    2. If using your own database - Replace the `http://polar.usc.edu/elasticsearch` in the above command with your remote elastic search url or your localhost elastic search url and run the above command.
     
-    PS: This step may take a while as it exports a huge database with around 100k documents(for polar data).
+    PS: This step may take a while depending on the size of your elasticsearch database.  The Polar data set contains 100k documents and takes quite a long time (go get coffee).
 
 # Insight Generator Installation
 1. Install some necessary files - description can be found here.
