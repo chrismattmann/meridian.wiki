@@ -1,7 +1,7 @@
 This is the Dockerized version of the insights portion of the Polar Deep Insights system.  Two parts of the project, the insight-generator, a python library used to extract information, and the insight-visualizer, a javascript application used for data visualization, can be installed and run in Docker containers using the instructions below.
 
 # Prerequisites
-1. Install [docker](https://www.docker.com/products/docker-engine) - if it isn't already installed
+1. Install [docker](https://www.docker.com/products/docker-engine) - if it isn't already installed and make sure that it is running.
 2. If you normally log into a docker registry on your machine, do so now
 3. At a terminal window type `git clone https://github.com/USCDataScience/polar-deep-insights.git`
 4. Then type `cd  polar-deep-insights/Docker`
@@ -23,21 +23,21 @@ This is the Dockerized version of the insights portion of the Polar Deep Insight
        `es-export-bulk --url http://polar.usc.edu/elasticsearch --file data/polar/polar-data.json`
     2. If using your own database - Replace the `http://polar.usc.edu/elasticsearch` in the above command with your remote elastic search url or your localhost elastic search url and run the above command.
     
-    PS: This step may take a while depending on the size of your elasticsearch database.  The Polar data set contains 100k documents and takes quite a long time (go get coffee).
+**NOTE**: _This last step may take a while depending on the size of your elasticsearch database.  The Polar data set contains 100k documents and takes quite a long time (go get coffee)_.
 
 # Insight Generator Installation
-1. Install some necessary files - description can be found here.
-   1. For Linux based OS(Ubuntu, MacOS, etc):
+1. Install the necessary scripts and python files that generate insights
+   1. On Linux based OS (Ubuntu, MacOS, etc):
       1. `chmod +x pre_installation.sh`
       2. `./pre_installation.sh`
       This step will install the necessary sh files from the web and uses the wget command.
-      If you encounter an error : wget not found:-
-          1. Install wget (eg: for MacOS : `brew install wget`) OR
-          2. Open pre_installation.sh and replace `wget` with `curl -0 filename` where filename is the name of the file on each command OR
-          3. Refer to point 1.ii.b
+      If you encounter the error: wget not found:-
+          1. either install [wget](https://www.gnu.org/software/wget/) OR
+          2. Open the ~/polar-deep-insights/Docker/pre_installation.sh file and replace `wget` with `curl -0` on each command OR
+          3. Manually download the files from their source web pages as mentioned in the pre_installation.sh script.
    2. For Windows OS:
       1. If you have wget for windows as mentioned [here](https://superuser.com/questions/25538/how-to-download-files-from-command-line-in-windows-like-wget-or-curl), replace wget in the `pre_installation.sh` file with wget for windows.
-      2. A more hassle-free solution is to manually download the files from their source web pages as mentioned [here](https://github.com/USCDataScience/polar-deep-insights/blob/master/Docker/insight-generator/entrypoint.sh).
+      2. A more hassle-free solution is to manually download the files from their source web pages as mentioned  in the pre_installation.sh script.
 
 2. Add files to the following folders according to these instructions:
    1. `data/files` : Add your data files of any filetype - to generate insights from
