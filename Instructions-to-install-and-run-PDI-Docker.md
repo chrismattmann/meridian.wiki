@@ -18,13 +18,7 @@ This is the Dockerized version of Polar Deep Insights. The project is composed o
    * `$ git clone https://github.com/USCDataScience/polar-deep-insights.git`
       * Creates a polar-deep-insights folder and downloads the project files
    * `cd  polar-deep-insights/Docker`
-   * `./setup.sh`
-      * This will create a data folder and populate it with required files and folders.
-      * If you get a `Permission denied` error, make the file executable: `chmod +x setup.sh`
-  * `./pre_installation.sh`
-      * This will download some additional utilities.
-      * If you get a `Permission denied` error, make the file executable: `chmod +x pre_installation.sh`
-      * If you get a `wget not found` error, install [wget](https://www.gnu.org/software/wget/) or manually download the files using the urls listed in pre_installation.sh.
+   
 2. Download polar.usc.edu index mappings
    * `es-export-mappings --url http://polar.usc.edu/elasticsearch --file data/polar/polar-data-mappings.json`
       * These enable insight generator to understand the data provided.
@@ -34,9 +28,9 @@ This is the Dockerized version of Polar Deep Insights. The project is composed o
 
 ## Build Insight Generator Docker Container
 
-1. `cd insight-generator`
+1. `docker pull uscdatascience/pdi-generator`
+   * You can also build locally by using this command : `cd insight-generator`
 2. `docker build -t uscdatascience/pdi-generator -f InsightGenDockerfile .`
-   * You can also pull from docker hub with `docker pull uscdatascience/pdi-generator`
 3. `PDI_JSON_PATH=/data/polar docker-compose up -d`
 
 ## Build Insight Visualizer Docker Container
