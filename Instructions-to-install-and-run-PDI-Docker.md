@@ -12,7 +12,7 @@ This is the Dockerized version of Polar Deep Insights. The project is composed o
    * `$ sudo npm install -g elasticsearch-tools`
       * Installs elastic search tools.
 
-## Download a Bunch of Stuff
+## Download Dependencies
 
 1. Download and unpack Polar Deep Insights
    * `$ git clone https://github.com/USCDataScience/polar-deep-insights.git`
