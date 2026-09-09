@@ -1,11 +1,16 @@
-* [Architecture](https://github.com/nithinkrishna/polar-deep-insights/wiki/Architecture)
-* [Tutorial](https://github.com/nithinkrishna/polar-deep-insights/wiki/Getting-Started)
-* [Polar Data Insights Docker Installation Guide](https://github.com/USCDataScience/polar-deep-insights/wiki/Instructions-to-install-and-run-PDI-Docker)
-* User Interface Guide
-  * [Concept editor interface](https://github.com/nithinkrishna/polar-deep-insights/wiki/Concept-editor-interface)
-  * [Query interface](https://github.com/nithinkrishna/polar-deep-insights/wiki/Query-interface)
-* Setup
-  * [Extraction libraries](https://github.com/nithinkrishna/polar-deep-insights/wiki/Setting-up-Extraction-libraries)
-  * [Elastic search](https://github.com/nithinkrishna/polar-deep-insights/wiki/Elastic-search-index-setup)
-  * [Insight Visualizer](https://github.com/nithinkrishna/polar-deep-insights/blob/master/insight-visualizer/README.md) 
-* [Previous Work](https://github.com/nithinkrishna/polar-deep-insights/wiki/Previous-Work)
+* [Home](Home)
+* [Getting started](Getting-Started)
+* [Architecture](Architecture)
+* [Views](Views)
+* [Concepts](Concept-editor-interface)
+* [Filters](Query-interface)
+* [What we kept and missed](What-we-kept-and-missed)
+
+Legacy Polar Deep Insights
+
+* [NSF / Polar TREC context](Previous-Work)
+* [Insight Generator / Visualizer](Polar-Deep-Insights)
+* [Docker (retired)](Instructions-to-install-and-run-PDI-Docker)
+* [Elasticsearch (retired)](Elastic-search-index-setup)
+* [Sidecar extractors (retired)](Setting-up-Extraction-libraries)
+* [GROBID measurement eval (retired)](Measurement-Extraction-Evaluation)

@@ -1,43 +1,23 @@
-###Data Filters
+# Filters
 
-The query interface provides the ability to users to add 3 types of filters on results.
+The top bar is one conjunctive filter:
 
-* Geo Filter
-* Concept Filter
-* Date Range Filter
+| Control | Meaning |
+| --- | --- |
+| Search text | SQLite FTS5 over filename + extracted text |
+| Concept | One concept id |
+| Place | One place name (case-insensitive) |
+| From / To year | Inclusive range over extracted years |
+| Unit | One quantulum3 unit name |
 
-This interface allows multiple filters can be added simultaneously through filter chaining.
-```
-(eg) F1 (and) F2 (and) F3 … (and) Fn
-```
-Once added the ‘Edit’ button next to each individual can be used to fine-tune the filter definition.
+Apply / Clear. The chip shows the active cut. Every view reads the same filtered document ids.
 
-*** 
+## What the old query UI did
 
-###Geo Filter
+Polar Deep Insights chained **multiple** filters with AND, and each filter was itself an OR:
 
-![](http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrZ3FReEpjYUFMZ0U)
+- Geo: draw rectangles on a map, `(R1 or R2 or R3)`
+- Date: several ranges, `(1980–1999) or (1919–1960)`
+- Concept: several concept names OR'd
 
-```
-F => (R1 or R2 or R3)
-```
-
-***
-
-###Date range Filter
-
-<img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrdDdpSUcxNWR1UDQ" width="500"/><br/>
-
-```
-F => (T>=1980 and T<=1999) or (T>=1919 and T<= 1960)
-```
-
-***
-
-###Concept Filter
-
-<img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrTEE4TlFqXzh3NUU" width="450"/><br/>
-
-```
-F => (C=‘coal’) or (C=‘oil’) or (C=‘natural-gas’) or (C=‘petroleum’) or (C=‘fossil-fuel’)
-```
+You cannot yet draw a bounding box, OR two concepts, or OR two year windows. One of each axis is the v1 cut. See [What we kept and missed](What-we-kept-and-missed).

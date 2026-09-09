@@ -1,12 +1,25 @@
-The concept editor interface is an implementation of [CB-Ograph](https://github.com/Codebrahma/cb-ograph) an abstraction of OrionDB's graph editor interface. The concept editor in polar insights enables users to tweak and build an ontology of interest which will drive extraction and analytics work flows.
+# Concepts
 
-![](http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrdF9PN1lrRi1XZ0k)
+Meridian concepts are a YAML list of `{id, label, aliases}`. Aliases match case-insensitively in document text. The Vue Concepts view appends a row and rematches; it does not edit or delete existing rows by hand in the UI (edit `concepts.yaml` for that).
 
-###Persisting ontologies
-Once you've built an ontology you are satisfied with you need to save it onto local storage (browser memory). If not the ontology will disappear after refreshing the browser. Once the ontology is saved onto local storage refreshing the browser will load the saved ontology. The ontology persists across browser sessions.Users can upload/download ontologies onto elastic search, this helps sharing ontologies across computers and browsers. The application requires a copy of a working ontology in local storage to function. When using the application for the first time users are required to download the latest ontology from elastic search and save it in local storage.
+```yaml
+- id: sea-ice
+  label: Sea ice
+  aliases: [sea ice, pack ice, ice extent, ice shelf, sea-ice]
+```
 
-###Concept Aliases
-Concept aliases need to be defined while concepts are defined. (eg) CO2 is an alias for the concept Carbon Dioxide. The application maps instances of extracted entities to concepts via aliases. Since the application is aware of the various concepts and their aliases, When a user queries for Carbon dioxide it automatically fetches documents with extracted entities containing 'carbon dioxide' or 'CO2'.
+Shipped starters: sea ice, glacier, temperature, sea level, oil spill, pollution, climate, mesoscale.
 
-###Exporting ontologies
-Once the user is satisfied with the defined ontology he can export the defined concepts. This opens up a modal window containing a list of all the defined concepts. The user needs to copy the contents of this modal and paste it in `./insight-generator/data/entities.txt`. This file is used by the insight generator python module for entity extraction.
+## What the old editor did
+
+Polar Deep Insights used [CB-Ograph](https://github.com/Codebrahma/cb-ograph): a graph of concepts with relations, aliases on nodes, persist to browser localStorage, upload/download via Elasticsearch, export a flat `entities.txt` that the generator regex-extracted against.
+
+Meridian does not have:
+
+- Parent/child or typed relations
+- A graph canvas
+- SWEET / EPA ontology import
+- Sharing an ontology through a server
+- Export-to-extractor as a separate file (matching is in-process against `concepts.yaml`)
+
+Co-occurrence of concepts in the same documents is also not a view yet. That was the visualizer **Concept Correlation** tab (bar + force graph). See [What we kept and missed](What-we-kept-and-missed).

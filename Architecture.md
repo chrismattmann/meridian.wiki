@@ -1,94 +1,36 @@
-The insights portion of the Polar Deep Insights project contains 2 major components:
-## 
-* Insight Generator
-* Insight Visualizer
+# Architecture
 
-***
-![](http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrejVPV3BFYTJVYWc)
-***
+One process, one SQLite file, no sidecars besides Tika (Java).
 
-## Insight Generator
-
-The insight generator is a python library which provides an interface to extract entities, locations, file metadata and measurements from documents. 
-
-Our python library interfaces with the following context extraction libraries to extract required types of meta information.
-
-Tool | Type
---- | --- 
-[Apache tika](https://tika.apache.org) | content and file-metadata
-[Stanford's core NLP / NER](http://nlp.stanford.edu/software/CRF-NER.shtml) | dates and locations
-Python regex | entities
-[Grobid Quantities](https://github.com/kermitt2/grobid-quantities) | measurements
-
-Setup extraction libraries as described [here](https://github.com/nithinkrishna/polar-deep-insights/wiki/Setting-up-Extraction-libraries). Ensure that they are running on the mentioned ports.
-
-### Python API
-
-```bash
-cd ./insight-generator
 ```
-The given a file path as argument the `main.py` script recurses down the directory tree and extracts the above mentioned meta information from each file and saves the extracted contents onto a local file.
-
-This extraction library works with files on [S3](https://github.com/skoobe/riofs)/[HDFS](https://wiki.apache.org/hadoop/MountableHDFS). It requires the files to be mounted onto the local file system.
-
-```bash
-# Syntax
-python main.py [ ROOT-PATH ] [ OUTPUT-PATH ]
-
-# Example
-python main.py "/tmp/dump" entities.txt
+files  →  Tika  →  spaCy + quantulum3 + concepts.yaml
+                →  GeoNames gazetteer
+                →  data/meridian.sqlite
+                →  FastAPI :8090  +  Vue 3 / D3
 ```
 
-Users can build custom implementations to handle the extracted meta information.
+| Piece | What it does |
+| --- | --- |
+| Apache Tika | Text, MIME, metadata, XHTML for text-to-tag ratio |
+| spaCy `en_core_web_sm` | GPE/LOC places, DATE surfaces. **Not** PERSON, ORG, FAC, MONEY |
+| GeoNames `cities15000` + countries + admin1 | Local lat/lon. Score is log-population, biased by countries and admin1 already named in the same paper |
+| quantulum3 | Quantities (`11.5 h`, `2 km`) |
+| `concepts.yaml` | Alias lists, rematched in-process |
+| SQLite FTS5 | Catalog + full-text search |
+| Vue 3 + D3 | Documents, map, timeline, concepts, measurements |
 
-```python
-from extractors.base import InformationExtractor
-from util.dir_tree import DirTreeTraverser
+## CLI
 
-def customProcessor(metaInfo):
-  # Do something with the extracted meta information
-  pass
-
-def process(PATH):
-  mI = InformationExtractor(PATH).extract()
-  customProcessor(mI)
-
-DirTreeTraverser(BASE_PATH).iterateAndPerform(process)
+```
+bin/meridian index PATHS [--no-geo]
+bin/meridian geocode [--no-geo]
+bin/meridian gazetteer
+bin/meridian serve [--host --port]
+bin/meridian reset [--yes]
 ```
 
-Users can use the `extract.py` script as a stand alone meta information extractor.
+Default UI port is **8090**. Do not steal 9000 (DRAT) or 9200 (BigTranslate filemgr) on a shared workstation.
 
-```python
-# Syntax
-python extract.py [ FILE-PATH ]
+## What this replaced
 
-# Example
-python extract.py /tmp/dump/test.html | json_pp
-```
-
-***
-
-## Insight Visualizer
-
-This is a angular-js SPA which facilitates building an 'ontology-of-interest' using the [concept editor interface](Guide).
-
-Users can then gain insights from the extracted information from the insight generator module through the [query interface] (Guide).
-
-The query interface is extensible. Each visualization tab is an angular component. If users which to add their custom visualization elements, they can define custom angular components as follows.
-
-```html
-<!-- Custom visualization component -->
-<div polar-analytics-my-custom-visualization data-filters="filters"></div>
-```
-
-```javascript
-// Custom component controller
-$scope.data = Document.query($FilterParser($scope.filters), {
-  // Custom elastic search aggregate query
-});
-// Build your visualization with the aggregated data from Elastic Search set on the controller scope.
-```
-
-***
-
-Open an issue with regard to setup or contributions.
+Polar Deep Insights was Insight Generator (Python + Tika + Stanford CoreNLP + GeoTopicParser + GROBID Quantities) writing nested Elasticsearch documents, plus an AngularJS visualizer and a later React facet browser. See [Polar Deep Insights](Polar-Deep-Insights) and [What we kept and missed](What-we-kept-and-missed).

@@ -1,42 +1,43 @@
-#Tutorial
+# Getting started
 
-The following tutorial explains how polar deep insights can be used to gain insights about climate change and climate change indicators over the trec polar dataset.
+Needs **Java 11+** (Tika), **Python 3.10+**, and **Node 18+** to build the UI.
 
-##1) Define an ontology
-We start off with defining an ontology based on climate change indicators based on the [EPA](https://www.epa.gov/climate-indicators). We also look subtrees in the [JPL sweet](https://sweet.jpl.nasa.gov/graph) ontology which describes system state change and chemical process.
+```bash
+git clone https://github.com/USCDataScience/meridian.git
+cd meridian
+python3.12 -m venv .venv
+.venv/bin/pip install -e .
+.venv/bin/python -m spacy download en_core_web_sm
+cd web && npm install && npm run build && cd ..
 
-![](http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrbEVpbUFaMXM4Z0E)
+bin/meridian gazetteer               # once; GeoNames dumps, ~3 MB
+bin/meridian index ./demo
+bin/meridian serve
+```
 
-Once we've defined this ontology we [persist](https://github.com/nithinkrishna/polar-deep-insights/wiki/Concept-editor-interface#persisting-ontologies) it. We then [export](https://github.com/nithinkrishna/polar-deep-insights/wiki/Concept-editor-interface#exporting-ontologies) this ontology onto a file (entities.txt).
+Open http://127.0.0.1:8090/
 
-##2) Extract meta information
-* We need to [prepare](https://github.com/nithinkrishna/polar-deep-insights/wiki/Elastic-search-index-setup) our elastic search index for extraction.
-* We replace the generated `entities.txt` file with the one in `./insight-generator/data`. 
-* We then begin the [extraction script](https://github.com/nithinkrishna/polar-deep-insights/wiki/Architecture#python-api) over our data set. 
+`bin/meridian` uses `.venv` when it exists.
 
-##3) Start analysis
-Once the elastic search indices have been populated we can perform the following kinds of analysis with the insight visualizer.
+## Index a corpus
 
-***
-###Time variance
-In all the documents talking about 'wild fire', what is the variation of occurrence of time?
-<img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrMmNwNjNFem8zX2s" width="450">
-<img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrYlRwcFF3NldFTVE" width="450">
-***
-###Geographic Distribution
-In all the documents talking about 'wild fire', what is the geographic distribution by document count?
-<img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrLU9lMHk0enA2Zk0" width="450"> 
-<img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrdy1ERnpMa3BwaWM" width="450">
-***
-###Concept Correlation(Co-occurrence)
-In all the documents talking about 'glacier retreat', what are some of the other frequent occurring concepts?
-<img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXreDROUFk3dzk2dms" width="450">
-***
-###Measurement Distribution
-In all the documents talking about 'glacier retreat', what are the measurements extracted and their ranges?
-<img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrODJVZ0ppTUVMSU0" width="450">
-***
-###Geo Diversity
-In all the documents talking about 'glacier retreat', what are some of the prominent places?
-<img src="http://drive.google.com/uc?export=view&id=0Bwmm12LE0jXrNW1UMV9zSU92LVk" width="450">
-***
+```bash
+bin/meridian index ./papers ./notes
+bin/meridian index ./demo --no-geo   # NER only, skip the gazetteer
+bin/meridian geocode                 # re-NER + resolve stored text
+bin/meridian reset --yes             # empty the catalog; files stay
+```
+
+The catalog is `data/meridian.sqlite` (gitignored). The gazetteer is `data/geonames.sqlite`.
+
+## What you should see
+
+Five views, one filter bar: search text, concept, place, year range, measurement unit.
+
+1. **Documents** — MIME, language, extraction yield, type–token, text-to-tag ratio, Tika metadata, extracted text.
+2. **Map** — D3 bubble map of gazetteer-resolved places. Click a place to stay on the map and keep those documents.
+3. **Timeline** — full-span year ribbon, decades-with-dates grid, year × month heatmap, mentions by decade.
+4. **Concepts** — hit counts from `concepts.yaml`; add a concept and rematch.
+5. **Measurements** — unit pies/bars, histogram, search over unit/surface/value.
+
+Polar TREC / NSIDC crawl walkthroughs from 2016 lived on Elasticsearch. That path is documented under [Insight Generator / Visualizer](Polar-Deep-Insights), not here.
