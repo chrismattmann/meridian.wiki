@@ -1,1 +1,1 @@
-[IRDS](https://irds.usc.edu), University of Southern California. Work of [Chris Mattmann](https://github.com/chrismattmann) and [Mattmann.AI](https://mattmann.ai). Apache License 2.0.
+[Chris Mattmann](https://github.com/chrismattmann) / [Mattmann.AI](https://mattmann.ai). Inspired by Polar Deep Insights (USC IRDS). Apache License 2.0.

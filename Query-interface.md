@@ -1,23 +1,39 @@
-# Filters
+# Filters and cuts
 
-The top bar is one conjunctive filter:
+AND across axes, OR within an axis. Every view uses the same filtered document ids.
 
 | Control | Meaning |
 | --- | --- |
 | Search text | SQLite FTS5 over filename + extracted text |
-| Concept | One concept id |
-| Place | One place name (case-insensitive) |
-| From / To year | Inclusive range over extracted years |
-| Unit | One quantulum3 unit name |
+| Add concept | OR another concept id |
+| Add place | OR another place name (case-insensitive) |
+| From / To year + Add years | OR another inclusive year range |
+| Add unit | OR another quantulum3 unit |
+| Map click / draw region | OR a place or a bounding box (`west,south,east,north`) |
+| Entities tab | OR a person or org (all collapsed name variants) |
 
-Apply / Clear. The chip shows the active cut. Every view reads the same filtered document ids.
+Chips under the bar. × drops one. **Apply** / **Clear**.
 
-## What the old query UI did
+People/org filters expand aliases: `person=Chris Mattmann` also matches `C. Mattmann`.
 
-Polar Deep Insights chained **multiple** filters with AND, and each filter was itself an OR:
+## URL
 
-- Geo: draw rectangles on a map, `(R1 or R2 or R3)`
-- Date: several ranges, `(1980–1999) or (1919–1960)`
-- Concept: several concept names OR'd
+The query string is the cut. View, chips, and weighting round-trip:
 
-You cannot yet draw a bounding box, OR two concepts, or OR two year windows. One of each axis is the v1 cut. See [What we kept and missed](What-we-kept-and-missed).
+```
+/?view=concepts&concept=glacier&concept=climate&place=Alaska&year=2000-2009
+```
+
+`weight=raw` if you turned off Distinctive. Refresh, copy, send.
+
+## Export
+
+**Export JSON** — documents, places, people, orgs, concepts, measurements, and the filter dump.
+
+**Export CSV** — zip of `documents.csv`, `places.csv`, `people.csv`, `orgs.csv`, `concepts.csv`, `measurements.csv`, `filters.json`.
+
+`GET /api/export?fmt=json` and `GET /api/export?fmt=csv` take the same filter params as the rest of the API.
+
+## Heritage
+
+Polar Deep Insights chained filters the same way (OR inside a filter, AND across). Meridian does that without Elasticsearch. The old Leaflet rectangle UI is now D3 brush on the bubble map. See [Heritage](What-we-kept-and-missed).

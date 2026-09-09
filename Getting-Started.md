@@ -3,7 +3,7 @@
 Needs **Java 11+** (Tika), **Python 3.10+**, and **Node 18+** to build the UI.
 
 ```bash
-git clone https://github.com/USCDataScience/meridian.git
+git clone https://github.com/chrismattmann/meridian.git
 cd meridian
 python3.12 -m venv .venv
 .venv/bin/pip install -e .
@@ -32,12 +32,15 @@ The catalog is `data/meridian.sqlite` (gitignored). The gazetteer is `data/geona
 
 ## What you should see
 
-Five views, one filter bar: search text, concept, place, year range, measurement unit.
+One filter bar (AND across axes, OR within an axis) and six views:
 
 1. **Documents** — MIME, language, extraction yield, type–token, text-to-tag ratio, Tika metadata, extracted text.
-2. **Map** — D3 bubble map of gazetteer-resolved places. Click a place to stay on the map and keep those documents.
-3. **Timeline** — full-span year ribbon, decades-with-dates grid, year × month heatmap, mentions by decade.
-4. **Concepts** — hit counts from `concepts.yaml`; add a concept and rematch.
-5. **Measurements** — unit pies/bars, histogram, search over unit/surface/value.
+2. **Map** — D3 bubble map of gazetteer-resolved places. Click a place to OR it into the filter. Draw a region for a bounding box.
+3. **Timeline** — full-span year ribbon, decades-with-dates grid, year × month heatmap, mentions-by-decade area. Click a year or decade to add a year range.
+4. **Concepts** — hit counts, co-occurrence graph, add a concept and rematch.
+5. **Entities** — people and organizations. Not geocoded. Variants collapse (`C. Mattmann` ~ `Chris Mattmann`).
+6. **Measurements** — unit pies/bars, histogram, search over unit/surface/value.
 
-Polar TREC / NSIDC crawl walkthroughs from 2016 lived on Elasticsearch. That path is documented under [Insight Generator / Visualizer](Polar-Deep-Insights), not here.
+**Distinctive** (default) weights charts by how rare a mention is in the cut; **Raw counts** is mention volume. **Export JSON** / **Export CSV** download the current cut. The URL holds view, filters, and weighting — copy it to share.
+
+The 2016 Polar TREC / NSIDC walkthroughs used Elasticsearch. That path is [Polar Deep Insights](Polar-Deep-Insights), not this product.

@@ -12,12 +12,12 @@ files  →  Tika  →  spaCy + quantulum3 + concepts.yaml
 | Piece | What it does |
 | --- | --- |
 | Apache Tika | Text, MIME, metadata, XHTML for text-to-tag ratio |
-| spaCy `en_core_web_sm` | GPE/LOC places, DATE surfaces. **Not** PERSON, ORG, FAC, MONEY |
+| spaCy `en_core_web_sm` | GPE/LOC places, DATE surfaces, PERSON, ORG. **Not** FAC (it geocoded junk). People/orgs are lists, not map points |
 | GeoNames `cities15000` + countries + admin1 | Local lat/lon. Score is log-population, biased by countries and admin1 already named in the same paper |
 | quantulum3 | Quantities (`11.5 h`, `2 km`) |
 | `concepts.yaml` | Alias lists, rematched in-process |
 | SQLite FTS5 | Catalog + full-text search |
-| Vue 3 + D3 | Documents, map, timeline, concepts, measurements |
+| Vue 3 + D3 | Documents, map, timeline, concepts, entities, measurements |
 
 ## CLI
 
@@ -29,8 +29,8 @@ bin/meridian serve [--host --port]
 bin/meridian reset [--yes]
 ```
 
-Default UI port is **8090**. Do not steal 9000 (DRAT) or 9200 (BigTranslate filemgr) on a shared workstation.
+Default UI port is **8090**.
 
 ## What this replaced
 
-Polar Deep Insights was Insight Generator (Python + Tika + Stanford CoreNLP + GeoTopicParser + GROBID Quantities) writing nested Elasticsearch documents, plus an AngularJS visualizer and a later React facet browser. See [Polar Deep Insights](Polar-Deep-Insights) and [What we kept and missed](What-we-kept-and-missed).
+Polar Deep Insights was Insight Generator (Python + Tika + Stanford CoreNLP + GeoTopicParser + GROBID Quantities) writing nested Elasticsearch documents, plus an AngularJS visualizer and a later React facet browser. See [Polar Deep Insights](Polar-Deep-Insights) and [Heritage](What-we-kept-and-missed).

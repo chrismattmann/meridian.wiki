@@ -2,11 +2,11 @@
 * [Getting started](Getting-Started)
 * [Architecture](Architecture)
 * [Views](Views)
+* [Filters and cuts](Query-interface)
 * [Concepts](Concept-editor-interface)
-* [Filters](Query-interface)
-* [What we kept and missed](What-we-kept-and-missed)
+* [Heritage](What-we-kept-and-missed)
 
-Legacy Polar Deep Insights
+Polar Deep Insights (legacy)
 
 * [NSF / Polar TREC context](Previous-Work)
 * [Insight Generator / Visualizer](Polar-Deep-Insights)
